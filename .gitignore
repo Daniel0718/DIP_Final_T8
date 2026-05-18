@@ -1,0 +1,81 @@
+# =================================================
+# Visual Studio：.NET 8/10 C# Windows Forms + C++ DLL
+# =================================================
+
+# === 編譯產物（每個人本機自己編譯，不上傳）===
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Dd]ebugPublic/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# === 但是！保留 libs/ 裡的 DLL（編譯好的 C++ DLL 要 commit）===
+!libs/
+!libs/**
+
+# === Visual Studio 暫存與使用者專屬設定 ===
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.csproj.user
+
+# === Build 中間檔 ===
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.map
+*.tlog
+*.lastbuildstate
+*.unsuccessfulbuild
+*.cache
+*.VC.db
+*.VC.VC.opendb
+*.ipch
+*.aps
+
+# === C++ 編譯產生的東西 ===
+*.obj
+*.o
+*.lib
+*.a
+*.def
+
+# === NuGet（新版 .NET 用 PackageReference，不會產生 packages/ 資料夾）===
+*.nupkg
+*.snupkg
+
+# === ReSharper / Rider ===
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# === VS Code ===
+.vscode/
+
+# === 作業系統檔案 ===
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# === 發佈輸出 ===
+[Pp]ublish/
+*.[Pp]ublish.xml
+PublishScripts/
+
+# === 敏感資訊（如果有 API key、密碼，加在這）===
+# secrets.json
+# appsettings.Development.json

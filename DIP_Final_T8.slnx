@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DIP_Final_T8/DIP_Final_T8.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="NativeLib/NativeLib.vcxproj" />
+</Solution>
