@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\hdani\\\\OneDrive\\\\Desktop\\\\DIProcessing\\\\Final\\\\DIP_Final_T8\" -Recurse -Filter \"NativeLib.dll\" | ForEach-Object { \"$\\($_.LastWriteTime\\) | $\\([int]\\($_.Length/1KB\\)\\) KB | $\\($_.FullName\\)\" })"
+    ]
+  }
+}

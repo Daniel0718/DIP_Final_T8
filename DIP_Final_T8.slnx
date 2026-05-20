@@ -7,5 +7,5 @@
   <Project Path="DIP_Final_T8/DIP_Final_T8.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="NativeLib/NativeLib.vcxproj" />
+  <Project Path="NativeLib/NativeLib.vcxproj" Id="08f6d4ea-01ba-444b-8403-a7dc985ec94d" />
 </Solution>

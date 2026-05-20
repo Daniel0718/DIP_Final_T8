@@ -10,8 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="NativeLib.dll">
+    <None Include="..\x64\Release\NativeLib.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>NativeLib.dll</Link>
     </None>
   </ItemGroup>
 
