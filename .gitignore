@@ -79,3 +79,7 @@ PublishScripts/
 # === 敏感資訊（如果有 API key、密碼，加在這）===
 # secrets.json
 # appsettings.Development.json
+.claude/
+CLAUDE.local.md
+.claude/settings.local.json
+.mcp.json
