@@ -30,9 +30,14 @@ namespace DIP_Final_T8
                 new ToolStripMenuItem("離開(&X)", null, (s, e) => Application.Exit())
             });
 
-            // 灰階／位元切面
-            灰階位元切面ToolStripMenuItem.DropDownItems.Add(
-                new ToolStripMenuItem("灰階 / 位元切面...", null,
+            // 灰階
+            灰階ToolStripMenuItem.DropDownItems.Add(
+                new ToolStripMenuItem("灰階轉換", null,
+                    (s, e) => { if (!EnsureImageLoaded()) return; Apply(new GrayscaleBitPlaneProcessor()); }));
+
+            // 位元切面
+            位元切面ToolStripMenuItem.DropDownItems.Add(
+                new ToolStripMenuItem("位元切面設定...", null,
                     (s, e) => ShowAndApply(src => new BitPlaneDialog(src))));
 
             // 亮度／對比度
@@ -40,16 +45,16 @@ namespace DIP_Final_T8
             {
                 new ToolStripMenuItem("調整亮度 / 對比度...", null,
                     (s, e) => ShowAndApply(src => new BrightnessContrastDialog(src))),
-                new ToolStripMenuItem("負片效果...", null,
-                    (s, e) => ShowAndApply(src => new SimplePreviewDialog("負片效果", src, new NegativeProcessor())))
+                new ToolStripMenuItem("負片效果", null,
+                    (s, e) => { if (!EnsureImageLoaded()) return; Apply(new NegativeProcessor()); })
             });
 
             // 直條圖 / 等化
             直條圖直條圖ToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[]
             {
                 new ToolStripMenuItem("顯示直條圖...", null, ShowHistogram_Click),
-                new ToolStripMenuItem("直條圖等化...", null,
-                    (s, e) => ShowAndApply(src => new SimplePreviewDialog("直條圖等化", src, new HistogramProcessor(equalize: true))))
+                new ToolStripMenuItem("直條圖等化", null,
+                    (s, e) => { if (!EnsureImageLoaded()) return; Apply(new HistogramProcessor(equalize: true)); })
             });
 
             // 濾波器
@@ -65,14 +70,14 @@ namespace DIP_Final_T8
                 new ToolStripMenuItem("自訂縮放...", null, (s, e) => CustomZoomAndShow()),
                 new ToolStripSeparator(),
                 new ToolStripMenuItem("旋轉 90°", null,
-                    (s, e) => ShowAndApply(src => new SimplePreviewDialog("旋轉 90°", src, new ZoomRotateProcessor(ZoomRotateMode.Rotate90)))),
+                    (s, e) => { if (!EnsureImageLoaded()) return; ShowProcessResult(new ZoomRotateProcessor(ZoomRotateMode.Rotate90),  "旋轉 90°");  }),
                 new ToolStripMenuItem("旋轉 180°", null,
-                    (s, e) => ShowAndApply(src => new SimplePreviewDialog("旋轉 180°", src, new ZoomRotateProcessor(ZoomRotateMode.Rotate180)))),
+                    (s, e) => { if (!EnsureImageLoaded()) return; ShowProcessResult(new ZoomRotateProcessor(ZoomRotateMode.Rotate180), "旋轉 180°"); }),
                 new ToolStripMenuItem("旋轉 270°", null,
-                    (s, e) => ShowAndApply(src => new SimplePreviewDialog("旋轉 270°", src, new ZoomRotateProcessor(ZoomRotateMode.Rotate270)))),
+                    (s, e) => { if (!EnsureImageLoaded()) return; ShowProcessResult(new ZoomRotateProcessor(ZoomRotateMode.Rotate270), "旋轉 270°"); }),
                 new ToolStripSeparator(),
                 new ToolStripMenuItem("自訂旋轉...", null,
-                    (s, e) => ShowAndApply(src => new RotateDialog(src)))
+                    (s, e) => CustomRotateAndShow())
             });
 
             // OTSU 分割
@@ -201,6 +206,14 @@ namespace DIP_Final_T8
             ShowProcessResult(
                 new ZoomRotateProcessor(paramDlg.ZoomFactor, paramDlg.SelectedInterpolation),
                 $"縮放 {(int)(paramDlg.ZoomFactor * 100)}%");
+        }
+
+        private void CustomRotateAndShow()
+        {
+            if (!EnsureImageLoaded()) return;
+            using var paramDlg = new RotateDialog(_state.Current!);
+            if (paramDlg.ShowDialog() != DialogResult.OK) return;
+            ShowProcessResult(paramDlg.CreateProcessor(), "自訂旋轉");
         }
 
         private void ShowProcessResult(ImageProcessor processor, string title)

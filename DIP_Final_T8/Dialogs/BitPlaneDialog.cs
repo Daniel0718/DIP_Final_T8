@@ -6,49 +6,54 @@ namespace DIP_Final_T8.Dialogs
 {
     class BitPlaneDialog : PreviewDialog
     {
-        private ListBox _listBox = new();
+        private TrackBar _tbBit  = new();
+        private Label    _lblBit = new();
 
-        public BitPlaneDialog(Bitmap source) : base(source, "灰階 / 位元切面") { }
+        public BitPlaneDialog(Bitmap source) : base(source, "位元切面") { }
 
         protected override void BuildControls(Panel panel)
         {
-            var lblEffect = new Label
+            var lblTitle = new Label
             {
-                Text     = "選擇效果：",
+                Text     = "位元切面選擇",
+                Font     = new Font("Microsoft JhengHei", 10, FontStyle.Bold),
                 Location = new Point(10, 15),
                 AutoSize = true
             };
 
-            _listBox = new ListBox
+            _tbBit = new TrackBar
             {
-                Location = new Point(10, 38),
-                Size     = new Size(195, 200)
+                Minimum       = 0,
+                Maximum       = 7,
+                Value         = 7,
+                TickFrequency = 1,
+                Location      = new Point(8, 40),
+                Size          = new Size(205, 45)
             };
-            _listBox.Items.AddRange(new object[]
+            _tbBit.Scroll += (s, e) => { RefreshBitLabel(); UpdatePreview(); };
+
+            _lblBit = new Label
             {
-                "灰階轉換",
-                "位元切面 7 (MSB)",
-                "位元切面 6",
-                "位元切面 5",
-                "位元切面 4",
-                "位元切面 3",
-                "位元切面 2",
-                "位元切面 1",
-                "位元切面 0 (LSB)"
-            });
-            _listBox.SelectedIndex = 0;
-            _listBox.SelectedIndexChanged += (s, e) => UpdatePreview();
+                Text     = "位元 7（MSB）",
+                Font     = new Font("Microsoft JhengHei", 9, FontStyle.Bold),
+                Location = new Point(10, 88),
+                AutoSize = true
+            };
 
-            panel.Controls.AddRange(new Control[] { lblEffect, _listBox });
+            var lblLow  = new Label { Text = "0\n(LSB)", Location = new Point(8,   112), AutoSize = true, ForeColor = Color.Gray };
+            var lblHigh = new Label { Text = "7\n(MSB)", Location = new Point(183, 112), AutoSize = true, ForeColor = Color.Gray };
+
+            panel.Controls.AddRange(new Control[] { lblTitle, _tbBit, _lblBit, lblLow, lblHigh });
         }
 
-        protected override ImageProcessor GetProcessor()
+        private void RefreshBitLabel()
         {
-            int index = _listBox.SelectedIndex < 0 ? 0 : _listBox.SelectedIndex;
-            if (index == 0)
-                return new GrayscaleBitPlaneProcessor();
-            // index 1 → bit 7 (MSB), index 8 → bit 0 (LSB)
-            return new GrayscaleBitPlaneProcessor(8 - index);
+            int bit = _tbBit.Value;
+            string suffix = bit == 7 ? "（MSB）" : bit == 0 ? "（LSB）" : "";
+            _lblBit.Text = $"位元 {bit}{suffix}";
         }
+
+        protected override ImageProcessor GetProcessor() =>
+            new GrayscaleBitPlaneProcessor(_tbBit.Value);
     }
 }

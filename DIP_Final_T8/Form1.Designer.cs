@@ -15,7 +15,8 @@ namespace DIP_Final_T8
         {
             menuStrip1                      = new MenuStrip();
             fileToolStripMenuItem           = new ToolStripMenuItem();
-            灰階位元切面ToolStripMenuItem   = new ToolStripMenuItem();
+            灰階ToolStripMenuItem           = new ToolStripMenuItem();
+            位元切面ToolStripMenuItem       = new ToolStripMenuItem();
             亮度對比度ToolStripMenuItem     = new ToolStripMenuItem();
             直條圖直條圖ToolStripMenuItem   = new ToolStripMenuItem();
             濾波器ToolStripMenuItem         = new ToolStripMenuItem();
@@ -41,7 +42,8 @@ namespace DIP_Final_T8
             menuStrip1.Items.AddRange(new ToolStripItem[]
             {
                 fileToolStripMenuItem,
-                灰階位元切面ToolStripMenuItem,
+                灰階ToolStripMenuItem,
+                位元切面ToolStripMenuItem,
                 亮度對比度ToolStripMenuItem,
                 直條圖直條圖ToolStripMenuItem,
                 濾波器ToolStripMenuItem,
@@ -56,8 +58,11 @@ namespace DIP_Final_T8
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Text = "檔案";
 
-            灰階位元切面ToolStripMenuItem.Name = "灰階位元切面ToolStripMenuItem";
-            灰階位元切面ToolStripMenuItem.Text = "灰階／位元切面";
+            灰階ToolStripMenuItem.Name = "灰階ToolStripMenuItem";
+            灰階ToolStripMenuItem.Text = "灰階";
+
+            位元切面ToolStripMenuItem.Name = "位元切面ToolStripMenuItem";
+            位元切面ToolStripMenuItem.Text = "位元切面";
 
             亮度對比度ToolStripMenuItem.Name = "亮度對比度ToolStripMenuItem";
             亮度對比度ToolStripMenuItem.Text = "亮度／對比度";
@@ -152,7 +157,8 @@ namespace DIP_Final_T8
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
-        private ToolStripMenuItem 灰階位元切面ToolStripMenuItem;
+        private ToolStripMenuItem 灰階ToolStripMenuItem;
+        private ToolStripMenuItem 位元切面ToolStripMenuItem;
         private ToolStripMenuItem 亮度對比度ToolStripMenuItem;
         private ToolStripMenuItem 直條圖直條圖ToolStripMenuItem;
         private ToolStripMenuItem 濾波器ToolStripMenuItem;

@@ -41,62 +41,61 @@ namespace DIP_Final_T8.Dialogs
             _pnlCanny = new Panel
             {
                 Location = new Point(0, 135),
-                Size     = new Size(225, 200),
+                Size     = new Size(225, 185),
                 Visible  = false
             };
 
-            var lblLowTitle  = new Label { Text = "低閾值 (Low)：",  Location = new Point(10, 5),  AutoSize = true };
-            var lblHighTitle = new Label { Text = "高閾值 (High)：", Location = new Point(10, 70), AutoSize = true };
+            // 低閾值 row
+            var lblLowTitle = new Label { Text = "低閾值 (Low)：", Location = new Point(10, 8), AutoSize = true };
+            _lblLow         = new Label { Text = "30",             Location = new Point(125, 8), AutoSize = true, ForeColor = Color.DodgerBlue };
 
             _tbLow = new TrackBar
             {
                 Minimum = 1, Maximum = 200, Value = 30,
                 TickFrequency = 20,
-                Location = new Point(10, 23), Size = new Size(200, 40)
+                Location = new Point(8, 26), Size = new Size(205, 40)
             };
             _tbLow.Scroll += (s, e) =>
             {
                 _lblLow.Text = _tbLow.Value.ToString();
-                // Ensure low < high
                 if (_tbLow.Value >= _tbHigh.Value)
-                    _tbHigh.Value = Math.Min(200, _tbLow.Value + 1);
+                    _tbHigh.Value = Math.Min(255, _tbLow.Value + 1);
                 _lblHigh.Text = _tbHigh.Value.ToString();
                 UpdatePreview();
             };
 
-            _lblLow = new Label { Text = "30", Location = new Point(10, 65), AutoSize = true };
+            // 高閾值 row
+            var lblHighTitle = new Label { Text = "高閾值 (High)：", Location = new Point(10, 76), AutoSize = true };
+            _lblHigh         = new Label { Text = "100",             Location = new Point(125, 76), AutoSize = true, ForeColor = Color.DodgerBlue };
 
             _tbHigh = new TrackBar
             {
                 Minimum = 2, Maximum = 255, Value = 100,
                 TickFrequency = 25,
-                Location = new Point(10, 88), Size = new Size(200, 40)
+                Location = new Point(8, 94), Size = new Size(205, 40)
             };
             _tbHigh.Scroll += (s, e) =>
             {
                 _lblHigh.Text = _tbHigh.Value.ToString();
-                // Ensure high > low
                 if (_tbHigh.Value <= _tbLow.Value)
                     _tbLow.Value = Math.Max(1, _tbHigh.Value - 1);
                 _lblLow.Text = _tbLow.Value.ToString();
                 UpdatePreview();
             };
 
-            _lblHigh = new Label { Text = "100", Location = new Point(10, 130), AutoSize = true };
-
             var lblRatio = new Label
             {
                 Text      = "建議比例：High = 2~3 × Low",
                 ForeColor = Color.Gray,
                 Font      = new Font("Microsoft JhengHei", 8),
-                Location  = new Point(10, 152),
+                Location  = new Point(10, 144),
                 AutoSize  = true
             };
 
             _pnlCanny.Controls.AddRange(new Control[]
             {
-                lblLowTitle, _tbLow, _lblLow,
-                lblHighTitle, _tbHigh, _lblHigh,
+                lblLowTitle, _lblLow, _tbLow,
+                lblHighTitle, _lblHigh, _tbHigh,
                 lblRatio
             });
 
